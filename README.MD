@@ -32,6 +32,47 @@ python notebook_analyzer_.py my_notebook.ipynb
 - `--plot`: Generate a dependency graph visualization.
 - `--output path/to/graph.png`: Save the graph to a specific file (automatically used in headless environments).
 
+## Example Output
+
+Running the analyzer on a "messy" notebook:
+
+```text
+$ python notebook_analyzer_.py messy_nb.ipynb
+
+============================================================
+📊 NOTEBOOK HEALTH REPORT
+============================================================
+
+🟠 MESSY  Score: 59.4/100
+Significant refactoring needed
+
+------------------------------------------------------------
+MESSINESS BREAKDOWN
+------------------------------------------------------------
+  ✗ Coupling (Interdependence)          ██████████ 100.0
+  ✓ Chain Depth (Flow complexity)       ░░░░░░░░░░   0.0
+  ✗ Bottlenecks (High in-degree)        ██████░░░░  66.7
+  ⚠ God Cells (High out-degree)         █████░░░░░  50.0
+  ✗ Circular Dependencies               ██████████ 100.0
+  ✓ Isolated Cells                      █░░░░░░░░░  11.1
+
+🚨 CIRCULAR DEPENDENCIES
+------------------------------------------------------------
+  Cycle 1: God Cell -> [Cell 2] res1 = shared_val * 10 -> Cycle Part 1 -> Cycle Part 2 -> Cycle Part 3 -> [Cell 7] final_output = shared_val + loop_va... -> (back to start)
+  Cycle 2: God Cell -> [Cell 3] res2 = shared_val / 2 -> [Cell 7] final_output = shared_val + loop_va... -> (back to start)
+  Cycle 3: God Cell -> [Cell 7] final_output = shared_val + loop_va... -> (back to start)
+  Cycle 4: Cycle Part 1 -> Cycle Part 2 -> Cycle Part 3 -> (back to start)
+
+💡 RECOMMENDATIONS
+------------------------------------------------------------
+  🚨 4 circular dependency detected: notebook may fail on fresh run
+
+============================================================
+METRICS: Cells: 9 | Edges: 11 | Density: 0.153
+TOP HUB: God Cell
+============================================================
+```
+
 ## Metrics Explained
 
 The "Messiness Score" is a weighted average of the following metrics:
